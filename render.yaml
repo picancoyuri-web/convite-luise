@@ -1,0 +1,17 @@
+# Render Blueprint: publica o CRM como site estático (plano gratuito).
+services:
+  - type: web
+    name: crm-estetica-ntech
+    runtime: static
+    buildCommand: echo "Site estático, sem etapa de build"
+    staticPublishPath: ./crm-estetica
+    headers:
+      - path: /*
+        name: X-Robots-Tag
+        value: noindex, nofollow
+      - path: /*
+        name: X-Frame-Options
+        value: SAMEORIGIN
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
