@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">FL Performance</string>
+    <string name="title_activity_main">FL Performance</string>
+    <string name="package_name">br.com.ntech.flperformance</string>
+    <string name="custom_url_scheme">br.com.ntech.flperformance</string>
+</resources>

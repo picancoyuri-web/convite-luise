@@ -23,3 +23,9 @@ O arquivo `render.yaml` cria um site estático gratuito chamado `crm-estetica-nt
 3. O endereço fica em `https://crm-estetica-ntech.onrender.com` (ou com um sufixo, se o nome já estiver em uso). A cada push na branch, o Render publica de novo.
 
 Para testar localmente, basta abrir `crm-estetica/index.html` no navegador.
+
+---
+
+# App FL Performance
+
+A pasta `fl-performance-app/` é o app Android e iOS do sistema FL Performance. O passo a passo das lojas está em [`fl-performance-app/PUBLICAR-NAS-LOJAS.md`](fl-performance-app/PUBLICAR-NAS-LOJAS.md).

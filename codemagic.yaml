@@ -1,0 +1,65 @@
+# FL Performance: gera os pacotes das duas lojas na nuvem, sem Mac.
+# Preparação (uma vez): fl-performance-app/PUBLICAR-NAS-LOJAS.md
+definitions:
+  scripts:
+    - &dependencias
+      name: Instalar e testar
+      script: npm ci && npm test
+
+workflows:
+  fl-android:
+    name: FL Performance Android (Play Store)
+    working_directory: fl-performance-app
+    instance_type: linux_x2
+    max_build_duration: 40
+    environment:
+      groups: [fl_performance] # FL_APP_URL
+      android_signing: [fl_performance]
+      node: 22
+      java: 21
+      vars:
+        FL_VERSION_NAME: 1.0.0
+    scripts:
+      - *dependencias
+      - name: Gerar o .aab
+        script: |
+          npm run sync -- android
+          export FL_VERSION_CODE=$BUILD_NUMBER
+          cd android && ./gradlew bundleRelease
+    artifacts:
+      - android/app/build/outputs/bundle/release/*.aab
+
+  fl-ios:
+    name: FL Performance iOS (TestFlight)
+    working_directory: fl-performance-app
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    integrations:
+      app_store_connect: MyK7 ASC # mesma conta Apple do MyK7
+    environment:
+      groups: [fl_performance] # FL_APP_URL
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: br.com.ntech.flperformance
+      node: 22
+      xcode: latest
+      vars:
+        FL_VERSION_NAME: 1.0.0
+    scripts:
+      - *dependencias
+      - name: Preparar o projeto iOS
+        script: npm run sync -- ios
+      - name: Certificado e perfil
+        script: xcode-project use-profiles
+      - name: Gerar o .ipa
+        script: |
+          xcode-project build-ipa \
+            --project ios/App/App.xcodeproj \
+            --scheme App \
+            --archive-xcargs "CURRENT_PROJECT_VERSION=$BUILD_NUMBER MARKETING_VERSION=$FL_VERSION_NAME"
+    artifacts:
+      - build/ios/ipa/*.ipa
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: false # só envia; a revisão é você quem pede no App Store Connect
