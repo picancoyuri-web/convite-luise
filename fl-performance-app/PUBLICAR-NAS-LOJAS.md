@@ -13,8 +13,9 @@ Só é preciso reenviar quando mudar ícone, nome, permissões ou o endereço do
 
 1. **Autorização do Fernando.** O app leva o nome e a marca dele. Peça o OK por escrito e combine em qual
    conta de loja ele será publicado. A Apple pode exigir que o app esteja na conta do dono da marca.
-2. **Domínio próprio com https.** O endereço fica gravado no app. Se ele mudar, quem já instalou fica sem acesso
-   até atualizar.
+2. **Endereço do sistema.** Decidido: usar o endereço gratuito atual, sem domínio pago. Ele contém o IP do
+   servidor e fica gravado no app. Se o IP mudar, o app para de abrir até sair uma versão nova nas lojas.
+   No painel da Oracle, confira se o IP público é **reservado**, e não apague nem recrie a máquina.
 3. **`integracao-site/nativo.js` no sistema.** Copie para `public/` do projeto `fl-performance` e carregue no
    layout principal (`<Script src="/nativo.js" strategy="beforeInteractive" />`). Sem ele, baixar PDF e
    compartilhar vídeo pode não funcionar dentro do app.
@@ -28,7 +29,7 @@ Só é preciso reenviar quando mudar ícone, nome, permissões ou o endereço do
 ## 2. Codemagic
 
 1. Adicione este repositório no Codemagic.
-2. Crie o grupo de variáveis `fl_performance` com `FL_APP_URL` = `https://o-dominio` (sem barra no final).
+2. Crie o grupo de variáveis `fl_performance` com `FL_APP_URL` = endereço atual do sistema, com `https://` e sem barra no final.
 3. **Android:** em *Code signing identities → Android keystores*, gere ou envie uma chave com o nome de referência
    `fl_performance`. Guarde uma cópia do arquivo e das senhas.
 4. **iOS:** o workflow usa a integração `MyK7 ASC`. Registre o ID `br.com.ntech.flperformance` na conta Apple,
@@ -77,7 +78,7 @@ condicionamento físico, fotos e vídeos. Vinculados à pessoa, usados para o fu
 ## 5. Gerar no PC (Android)
 
 ```powershell
-$env:FL_APP_URL = "https://o-dominio"
+$env:FL_APP_URL = "https://endereco-do-sistema"
 npm ci
 npm run sync -- android
 cd android; .\gradlew.bat bundleRelease
